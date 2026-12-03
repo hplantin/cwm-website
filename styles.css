@@ -130,22 +130,14 @@ p:last-child { margin-bottom: 0; }
 .divider { width: 60px; height: 1px; background: var(--gold); margin: 1.5rem 0 2rem; }
 .divider-center { margin-left: auto; margin-right: auto; }
 
-/* ABOUT — two columns on wide screens, single column on narrow */
+/* ABOUT — single text block with the photo floated alongside */
 .about { background: #f0ece3; }
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-areas:
-    "top     photo"
-    "callout photo"
-    "outro   photo";
-  column-gap: 3.5rem;
-  row-gap: 1.5rem;
-  align-items: start;
+.about-text { display: flow-root; }
+.about-photo {
+  float: right;
+  width: 42%;
+  margin: 0.4rem 0 1.25rem 2.25rem;
 }
-.about-top { grid-area: top; }
-.about-photo { grid-area: photo; align-self: center; margin: 0; }
-.about-outro { grid-area: outro; }
 .about-photo img {
   display: block;
   width: 100%;
@@ -161,26 +153,8 @@ p:last-child { margin-bottom: 0; }
   color: var(--warm-mid);
   opacity: 0.75;
 }
-
-
-/* CWM WORD callout */
-.cwm-callout {
-  margin: 0;
-  padding: 1.5rem 1.75rem;
-  border-left: 3px solid var(--gold);
-  background: white;
-}
-.cwm-callout p {
-  font-family: var(--serif);
-  font-size: 1.05rem;
-  font-style: italic;
-  color: var(--warm-mid);
-  margin: 0;
-  line-height: 1.7;
-}
-.cwm-callout .cwm-word {
+.cwm-word {
   font-family: var(--display);
-  font-style: normal;
   font-size: 1rem;
   color: var(--blue-deep);
   letter-spacing: 0.05em;
@@ -410,13 +384,5 @@ footer p { color: var(--cream-dark); margin-bottom: 0.4rem; }
 @media (max-width: 700px) {
   nav { padding: 0.8rem 1.2rem; }
   .nav-links { gap: 1.2rem; }
-  .about-grid {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "top"
-      "photo"
-      "callout"
-      "outro";
-  }
-  .about-photo { max-width: 380px; margin: 0 auto; }
+  .about-photo { float: none; width: auto; max-width: 380px; margin: 0.5rem auto 1.5rem; }
 }
